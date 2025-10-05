@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Αμμοβολές & Υδροβολές | Επαγγελματικός Καθαρισμός & Αναπαλαίωση</title>
+  <style>
+    :root {
+      --blue: #1e90ff;
+      --black: #000;
+      --white: #fff;
+      --gray: #f5f5f5;
+      --dark-gray: #333;
+      --orange: #ff8c00;
+    }
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {
+      font-family: Arial, sans-serif;
+      background-color: var(--white);
+      color: var(--black);
+      line-height:1.6;
+    }
+    header {
+      background-color: var(--black);
+      color: var(--white);
+      padding: 1.5rem;
+      text-align: center;
+    }
+    header h1 {
+      color: var(--blue);
+      font-size: 2rem;
+    }
+    nav {
+      background: var(--blue);
+      padding: 0.5rem;
+      text-align:center;
+    }
+    nav a {
+      color: var(--white);
+      margin: 0 1rem;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      transition: background-color 0.3s;
+    }
+    nav a:hover {
+      background-color: rgba(255,255,255,0.2);
+    }
+    
+    .hero {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--black) 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 5rem 1rem;
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero::before {
+      content: "🔧";
+      font-size: 8rem;
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      opacity: 0.3;
+      z-index: 1;
+    }
+    
+    .hero::after {
+      content: "⚡";
+      font-size: 6rem;
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      opacity: 0.3;
+      z-index: 1;
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom:1rem;
+    }
+    
+    .section {
+      padding: 3rem 1rem;
+      max-width: 1000px;
+      margin: auto;
+    }
+    
+    .section h3 {
+      color: var(--blue);
+      margin-bottom: 1rem;
+      text-align:center;
+    }
+    
+    .services-list {
+      background: var(--gray);
+      padding: 2rem;
+      border-radius: 10px;
+      margin: 2rem 0;
+    }
+    
+    .services-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .service-category {
+      background: var(--white);
+      padding: 1.5rem;
+      border-radius: 8px;
+      border-left: 4px solid var(--blue);
+    }
+    
+    .service-category h4 {
+      color: var(--blue);
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    
+    .service-category ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    
+    .service-category li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .service-category li:before {
+      content: "✓";
+      color: var(--blue);
+      font-weight: bold;
+      margin-right: 0.5rem;
+    }
+    
+    .contact-box {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--black) 100%);
+      color: var(--white);
+      padding: 2rem;
+      border-radius: 10px;
+      text-align: center;
+      margin-top: 2rem;
+    }
+    
+    .contact-box h3 {
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    
+    .phone-number {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin: 1rem 0;
+    }
+    
+    footer {
+      background: var(--black);
+      color: var(--white);
+      text-align: center;
+      padding: 1rem;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.7);
+      animation: fadeIn 0.3s;
+    }
+
+    .modal-content {
+      background-color: var(--white);
+      margin: 5% auto;
+      padding: 2rem;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 800px;
+      max-height: 80vh;
+      overflow-y: auto;
+      position: relative;
+      animation: slideIn 0.3s;
+    }
+
+    .close {
+      position: absolute;
+      right: 1rem;
+      top: 1rem;
+      font-size: 2rem;
+      cursor: pointer;
+      color: var(--dark-gray);
+    }
+
+    .close:hover {
+      color: var(--blue);
+    }
+
+    .modal h2 {
+      color: var(--blue);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .service-item {
+      background: var(--gray);
+      padding: 1.5rem;
+      border-radius: 8px;
+      text-align: center;
+      border-left: 4px solid var(--blue);
+      transition: transform 0.3s;
+    }
+
+    .service-item:hover {
+      transform: translateY(-5px);
+    }
+
+    .service-item h4 {
+      color: var(--blue);
+      margin-bottom: 1rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .gallery-item {
+      background: var(--gray);
+      height: 150px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: var(--dark-gray);
+      border: 2px solid var(--blue);
+    }
+
+    .contact-info {
+      margin: 2rem 0;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      margin: 1rem 0;
+      padding: 1rem;
+      background: var(--gray);
+      border-radius: 8px;
+    }
+
+    .contact-item i {
+      width: 30px;
+      color: var(--blue);
+      font-weight: bold;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideIn {
+      from { transform: translateY(-50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .modal-content {
+        margin: 10% auto;
+        width: 95%;
+        padding: 1.5rem;
+      }
+      
+      nav a {
+        margin: 0 0.5rem;
+        padding: 0.5rem;
+        display: block;
+        margin-bottom: 0.5rem;
+      }
+      
+      .hero h2 {
+        font-size: 2rem;
+      }
+      
+      .hero {
+        padding: 3rem 1rem;
+        min-height: 50vh;
+      }
+      
+      .hero::before, .hero::after {
+        font-size: 4rem;
+      }
+      
+      .services-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Αμμοβολές & Υδροβολές</h1>
+    <p>Επαγγελματική Αναπαλαίωση & Καθαρισμός Επιφανειών</p>
+  </header>
+  
+  <nav>
+    <a onclick="openModal('servicesModal')">Υπηρεσίες</a>
+    <a onclick="openModal('aboutModal')">Σχετικά</a>
+    <a onclick="openModal('galleryModal')">Γκαλερί</a>
+    <a onclick="openModal('contactModal')">Επικοινωνία</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h2>ΥΔΡΟΑΜΜΟΒΟΛΕΣ & ΑΕΡΟΑΜΜΟΒΟΛΕΣ</h2>
+      <p>Επαγγελματικός καθαρισμός και αναπαλαίωση όλων των επιφανειών</p>
+      <div style="margin-top: 2rem; font-size: 1.2rem;">
+        <strong>📞 Καλέστε μας τώρα: 6972728714</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h3>Υπηρεσίες Μας</h3>
+    <div class="services-list">
+      <div class="services-columns">
+        <div class="service-category">
+          <h4>Καθαρισμός & Αναπαλαίωση</h4>
+          <ul>
+            <li>Πέτρινα κτίσματα & γεφύρια</li>
+            <li>Σοβάδες - Ασβέστης - Μπετό</li>
+            <li>Μάρμαρα - Αρμοί - Πλακάκια</li>
+            <li>Βιολογικός (εργοστασίων κ.α.)</li>
+            <li>Δεξαμενές - Πισίνες - Σιντριβάνια</li>
+            <li>Μούχλα - Πρασινάδα από πολυκαιρία</li>
+            <li>Κεραμίδια - Τούβλα</li>
+            <li>Πλάκες πεζοδρομίων & πλατειών</li>
+            <li>Καθαρισμός γκράφιτι από τοίχους</li>
+          </ul>
+        </div>
+        
+        <div class="service-category">
+          <h4>Αμμοβολές & Πλύσιμο</h4>
+          <ul>
+            <li>Φορτηγά</li>
+            <li>Γερανοί</li>
+            <li>Καρότσες</li>
+            <li>Τρακτέρ</li>
+            <li>Γεωργικά μηχανήματα</li>
+            <li>Μηχανήματα έργων</li>
+            <li>Κάγκελα</li>
+          </ul>
+          <p style="margin-top: 1rem; font-weight: bold; color: var(--blue);">
+            💨 Χωρίς σκόνη
+          </p>
+        </div>
+      </div>
+      
+      <div style="text-align: center; margin-top: 2rem; padding: 1rem; background: #e8f4ff; border-radius: 8px;">
+        <h4 style="color: var(--blue); margin-bottom: 1rem;">ΣΤΟ ΧΩΡΟ SAS!!!</h4>
+        <p style="font-weight: bold; font-size: 1.1rem;">
+          Κουτσοχρήστος Γιάννης<br>
+          📞 6972 728714
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="contact-box">
+      <h3>Επικοινωνήστε Μαζί Μας</h3>
+      <p>Για δωρεάν προσφορά και επαγγελματική εξυπηρέτηση</p>
+      <div class="phone-number">📞 6972728714</div>
+      <p>Κουτσοχρήστος Γιάννης</p>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 Αμμοβολές & Υδροβολές. Όλα τα δικαιώματα διατηρούνται.
+  </footer>
+
+  <!-- Services Modal -->
+  <div id="servicesModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('servicesModal')">&times;</span>
+      <h2>Υπηρεσίες</h2>
+      <div class="service-grid">
+        <div class="service-item">
+          <h4>🔨 Αμμοβολή</h4>
+          <p>Καθαρισμός και προετοιμασία μεταλλικών επιφανειών</p>
+        </div>
+        <div class="service-item">
+          <h4>💧 Υδροβολή</h4>
+          <p>Καθαρισμός υψηλής πίεσης για όλους τους τύπους επιφανειών</p>
+        </div>
+        <div class="service-item">
+          <h4>🎨 Αποβάφηση</h4>
+          <p>Αφαίρεση παλιάς βαφής από μέταλλο και ξύλο</p>
+        </div>
+        <div class="service-item">
+          <h4>🔧 Συντήρηση</h4>
+          <p>Προγράμματα συντήρησης για βιομηχανικό εξοπλισμό</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Modal -->
+  <div id="aboutModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('aboutModal')">&times;</span>
+      <h2>Σχετικά με εμάς</h2>
+      <p>Είμαστε εταιρεία με πολυετή εμπειρία στον κλάδο των αμμοβολών και υδροβολών. Η τεχνική γνώση και ο επαγγελματισμός μας είναι η κάρτα μας επαγγελματικής επίσκεψης.</p>
+      
+      <h3 style="margin-top: 2rem; color: var(--blue);">Γιατί να μας επιλέξετε;</h3>
+      <ul style="margin: 1rem 0; padding-left: 2rem;">
+        <li>✅ Πολυετή εμπειρία στον κλάδο</li>
+        <li>✅ Σύγχρονος τεχνολογικός εξοπλισμός</li>
+        <li>✅ Εγγυημένα αποτελέσματα</li>
+        <li>✅ Ευέλικτο ωράριο εξυπηρέτησης (15:30 - 20:00)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Gallery Modal -->
+  <div id="galleryModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('galleryModal')">&times;</span>
+      <h2>Γκαλερί Έργων</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item">🔩 Καθαρισμός Μέταλλου</div>
+        <div class="gallery-item">🏠 Σπίτια</div>
+        <div class="gallery-item">🌉 Συντήρηση Γέφυρας</div>
+        <div class="gallery-item">🚚 Φορτηγά</div>
+        <div class="gallery-item">🧱 Πέτρινες Επιφάνειες</div>
+        <div class="gallery-item">🏗️ Σκυρόδεμα</div>
+      </div>
+      <p style="text-align: center; margin-top: 2rem; font-style: italic;">
+        Όλα τα έργα εκτελούνται με ακρίβεια και επαγγελματισμό
+      </p>
+    </div>
+  </div>
+
+  <!-- Contact Modal -->
+  <div id="contactModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('contactModal')">&times;</span>
+      <h2>Επικοινωνία</h2>
+      
+      <div class="contact-info">
+        <div class="contact-item">
+          <i>📞</i>
+          <span><strong>Τηλέφωνο:</strong> 6972728714</span>
+        </div>
+        <div class="contact-item">
+          <i>📧</i>
+          <span><strong>Email:</strong> koutsoxristosg@gmail.com</span>
+        </div>
+        <div class="contact-item">
+          <i>📍</i>
+          <span><strong>Τοποθεσία:</strong> Τρίκαλα</span>
+        </div>
+        <div class="contact-item">
+          <i>🕒</i>
+          <span><strong>Ωράριο:</strong> Δευτέρα - Παρασκευή 15:30 - 20:00</span>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 2rem; padding: 1.5rem; background: #f0f8ff; border-radius: 8px;">
+        <h3 style="color: var(--blue); margin-bottom: 1rem;">📞 Καλέστε μας για δωρεάν προσφορά!</h3>
+        <p style="font-size: 1.1rem; margin-bottom: 1rem;">
+          Επικοινωνήστε απευθείας μαζί μας τηλεφωνικά για γρήγορη και ακριβή προσφορά.
+        </p>
+        <div style="font-size: 1.3rem; font-weight: bold; color: var(--blue);">
+          📞 6972728714
+        </div>
+        <p style="margin-top: 1rem; font-weight: bold;">
+          Κουτσοχρήστος Γιάννης
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openModal(modalId) {
+      document.getElementById(modalId).style.display = 'block';
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = 'none';
+    }
+
+    // Κλείσιμο modal με κλικ έξω από το περιεχόμενο
+    window.onclick = function(event) {
+      const modals = document.getElementsByClassName('modal');
+      for (let modal of modals) {
+        if (event.target === modal) {
+          modal.style.display = 'none';
+        }
+      }
+    }
+
+    // Κλείσιμο modal με πλήκτρο ESC
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        const modals = document.getElementsByClassName('modal');
+        for (let modal of modals) {
+          modal.style.display = 'none';
+        }
+      }
+    });
+  </script>
+</body>
+</html>
